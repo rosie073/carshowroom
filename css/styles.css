@@ -1,0 +1,456 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f5f7;
+  color: #222;
+}
+
+/* Top bar */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 40px;
+  background: linear-gradient(90deg, #3c3f58, #2b303c);
+  color: #eee;
+}
+
+.logo {
+  letter-spacing: 0.25em;
+  font-size: 18px;
+}
+
+.nav-link {
+  margin-right: 18px;
+  font-size: 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-outline {
+  border: 1px solid #eee;
+  background: transparent;
+  color: #eee;
+  padding: 8px 18px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Hero */
+
+#hero {
+  background: radial-gradient(circle at top, #6a708b, #151820);
+  padding: 20px 40px 40px;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.hero-progress {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  color: #fff;
+  font-size: 12px;
+}
+
+.progress-bar {
+  margin-top: 4px;
+  width: 180px;
+  height: 4px;
+  background: rgba(255,255,255,0.35);
+}
+
+.progress-fill {
+  height: 4px;
+  background: #ffffff;
+}
+
+.hero-image-wrapper {
+  position: relative;
+}
+
+.hero-image {
+  width: 100%;
+  display: block;
+  max-height: 420px;
+  object-fit: cover;
+}
+
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.hero-arrow-left {
+  left: 12px;
+}
+
+.hero-arrow-right {
+  right: 12px;
+}
+
+.hero-overlay {
+  position: absolute;
+  left: 30px;
+  bottom: 26px;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.hero-overlay h1 {
+  font-size: 32px;
+  margin-bottom: 4px;
+}
+
+.hero-subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.hero-price {
+  font-size: 22px;
+  margin: 10px 0 14px;
+}
+
+/* Buy section below hero */
+
+.buy-section {
+  background: #f4f5f7;
+  padding: 18px 40px 8px;
+}
+
+.buy-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.buy-inner h2 {
+  font-size: 18px;
+}
+
+.buy-inner .small {
+  margin-top: 4px;
+}
+
+#buy-button-main {
+  margin-left: auto;
+}
+
+/* Buttons */
+
+.btn-primary {
+  border: none;
+  background: #0099cc;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.btn-primary:hover {
+  background: #007ca5;
+}
+
+.btn-secondary {
+  border: 1px solid #ccc;
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.btn-xs {
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  cursor: pointer;
+  background: #e4e7f0;
+}
+
+.btn-xs:hover {
+  background: #d0d5e6;
+}
+
+.btn-danger {
+  background: #f26c6c;
+  color: #fff;
+}
+
+/* Layout */
+
+.layout {
+  max-width: 1100px;
+  margin: 24px auto 40px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 18px 20px 22px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+}
+
+.panel h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.small {
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+/* Car list */
+
+#car-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.car-card-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f7f8fc;
+}
+
+.car-thumb {
+  width: 90px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.car-info h3 {
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.car-info .price {
+  font-weight: 600;
+}
+
+.car-actions {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Forms */
+
+label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+  width: 100%;
+  margin-top: 3px;
+  padding: 7px;
+  border-radius: 4px;
+  border: 1px solid #c8ceda;
+  font-size: 13px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+/* Clients */
+
+.client-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.muted {
+  color: #666;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-overlay h1 {
+    font-size: 24px;
+  }
+
+  .top-bar {
+    padding: 12px 16px;
+  }
+
+  #hero,
+  .buy-section {
+    padding: 16px;
+  }
+}
+
+/* ===== Delete confirmation modal ===== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 18px 20px;
+  min-width: 280px;
+  max-width: 360px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.modal-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f26c6c;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.modal-title {
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.modal-text {
+  font-size: 13px;
+  color: #666;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+
+.hidden {
+  display: none;
+}
+
+.clients-header {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#client-list {
+  margin-top: 8px;
+}
+
+.hidden {
+  display: none;
+}
+
+.clients-header {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#client-list {
+  margin-top: 8px;
+}
+
+/* wider box for buyer modal */
+.modal-box-wide {
+  max-width: 520px;
+  width: 100%;
+}
+
+/* close (X) button on the modal */
+.modal-close {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Luxury Car Showroom</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.13.6/underscore-min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/backbone.js/1.5.0/backbone-min.js"></script>
+</head>
+<body>
+  
+  <header class="top-bar">
+    <div class="top-left">
+    </div>
+    <div class="logo">LUXE GARAGE</div>
+
+    <button class="btn-outline">Welcome</button>
+  </header>
+
+
+  <section id="hero"></section>
+
+  <!-- Buy section below hero -->
+  <section class="buy-section">
+    <div class="buy-inner">
+      <div>
+        <h2>Choose your car above</h2>
+        <p class="small">
+          Scroll down here and click the button to buy the car currently shown in the image.
+        </p>
+      </div>
+      <button id="buy-button-main" class="btn-primary">
+        Buy this car
+      </button>
+    </div>
+  </section>
+
+ 
+  <main class="layout">
+   
+        <section class="panel">
+          <h2>Available Cars</h2>
+          <div id="car-list"></div>
+        </section>
+
+      <section class="panel">
+        <h2>Manage Cars</h2>
+        <div id="car-form-container"></div>
+
+        <hr />
+
+        <div class="clients-header">
+          <h3>Clients</h3>
+          <button id="toggle-clients" class="btn-secondary btn-xs">
+            Show Clients
+          </button>
+        </div>
+        <div id="client-list" class="hidden"></div>
+      </section>
+
+
+
+
+  </main>
+
+  <!-- ========== TEMPLATES ========== -->
+
+  <script type="text/template" id="hero-template">
+    <div class="hero-inner">
+      <div class="hero-progress">
+        <span><%= index + 1 %> / <%= total %></span>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:<%= ((index + 1) / total) * 100 %>%"></div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper">
+        <img src="<%= image %>" alt="<%= name %>" class="hero-image">
+        <button class="hero-arrow hero-arrow-left" id="prev-car">&#10094;</button>
+        <button class="hero-arrow hero-arrow-right" id="next-car">&#10095;</button>
+      </div>
+
+      <div class="hero-overlay">
+        <h1><%= name %></h1>
+        <p class="hero-subtitle"><%= brand %></p>
+        <p class="hero-price">$<%= price %></p>
+      </div>
+    </div>
+  </script>
+
+  <!-- Car item -->
+  <script type="text/template" id="car-item-template">
+    <div class="car-card-inner">
+      <img src="<%= image %>" alt="<%= name %>" class="car-thumb">
+      <div class="car-info">
+        <h3><%= name %></h3>
+        <p class="muted"><%= brand %></p>
+        <p class="price">$<%= price %></p>
+      </div>
+      <div class="car-actions">
+        <button class="btn-xs js-select">Preview</button>
+        <button class="btn-xs js-edit">Edit</button>
+        <button class="btn-xs btn-danger js-delete">Delete</button>
+      </div>
+    </div>
+  </script>
+
+  <!-- Car form -->
+  <script type="text/template" id="car-form-template">
+    <form id="car-form">
+      <input type="hidden" id="car-id" value="" />
+      <label>
+        Name
+        <input type="text" id="car-name" required />
+      </label>
+      <label>
+        Brand
+        <input type="text" id="car-brand" required />
+      </label>
+      <label>
+        Price
+        <input type="number" id="car-price" required />
+      </label>
+      <label>
+        Image URL
+        <input type="text" id="car-image" placeholder="https://..." required />
+      </label>
+      <label>
+        Description
+        <textarea id="car-description" rows="2"></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Save Car</button>
+        <button type="button" id="car-reset" class="btn-secondary">Clear</button>
+      </div>
+    </form>
+  </script>
+
+  <!-- Client form (buyer) -->
+  <script type="text/template" id="client-form-template">
+    <form id="client-form">
+      <label>
+        Selected Car
+        <input type="text" id="client-car" readonly />
+      </label>
+      <label>
+        Buyer Name
+        <input type="text" id="client-name" required />
+      </label>
+      <label>
+        Card Number
+        <input type="text" id="client-card" maxlength="19" placeholder="xxxx-xxxx-xxxx-xxxx" required />
+      </label>
+      <label>
+        Address
+        <textarea id="client-address" rows="2" required></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Confirm Purchase</button>
+      </div>
+      <p id="client-message" class="small"></p>
+    </form>
+  </script>
+
+  <!-- Client item -->
+  <script type="text/template" id="client-item-template">
+    <div class="client-row">
+      <div>
+        <strong><%= name %></strong><br/>
+        <span class="muted"><%= address %></span>
+      </div>
+      <div class="muted">
+        <div>Car: <%= carName %></div>
+        <div>Card: <%= maskedCard %></div>
+      </div>
+    </div>
+  </script>
+
+  <!-- ===== Delete confirmation modal ===== -->
+  <div id="delete-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-icon">!</div>
+        <div>
+          <h3 class="modal-title">Delete Car</h3>
+          <p class="modal-text">This action cannot be undone.</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="delete-cancel" class="btn-secondary">Cancel</button>
+        <button id="delete-confirm" class="btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ===== Buyer Information modal ===== -->
+<div id="buyer-modal" class="modal-overlay">
+  <div class="modal-box modal-box-wide">
+    <div class="modal-header">
+      <div class="modal-icon">💳</div>
+      <div>
+        <h3 class="modal-title">Buyer Information</h3>
+        <p class="modal-text">Please confirm your details to purchase this car.</p>
+      </div>
+      <button id="buyer-close" class="modal-close">&times;</button>
+    </div>
+
+    <div id="client-form-container-modal"></div>
+  </div>
+</div>
+
+
+  <!-- ========== JS FILES ========== -->
+  <script src="js/models.js"></script>
+  <script src="js/collections.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
